@@ -1,0 +1,5 @@
+runpod
+boto3
+pydantic
+python-dotenv
+requests

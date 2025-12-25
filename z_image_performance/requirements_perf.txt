@@ -1,0 +1,5 @@
+flash-attn
+optimum
+bitsandbytes
+prometheus_client
+wandb

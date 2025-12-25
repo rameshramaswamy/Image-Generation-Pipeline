@@ -1,0 +1,21 @@
+services:
+  api:
+    build: .
+    command: uvicorn main_api:app --host 0.0.0.0 --port 8000
+    depends_on:
+      - redis
+      - postgres
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+
+  orchestrator_worker:
+    build: .
+    command: celery -A src.core.celery_app worker --loglevel=info --concurrency=10
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:alpine
+
+  postgres:
+    image: postgres:15-alpine

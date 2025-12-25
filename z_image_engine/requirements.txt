@@ -1,0 +1,10 @@
+torch
+transformers
+diffusers
+accelerate
+controlnet_aux
+insightface
+onnxruntime-gpu
+opencv-python
+pillow
+numpy
